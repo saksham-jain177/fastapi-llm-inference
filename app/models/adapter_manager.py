@@ -16,7 +16,7 @@ class AdapterManager:
     
     # Map domains to adapter paths
     ADAPTER_REGISTRY = {
-        "code": "training/training/lora-adapter/checkpoint-63",  # Existing code adapter
+        "code": "training/lora-adapter",  # Keep in sync with train_lora.py
         # Add more adapters here as they're trained
         # "medical": "training/medical-adapter",
         # "legal": "training/legal-adapter",
