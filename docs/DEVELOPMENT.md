@@ -50,6 +50,23 @@ To run the full test suite without a GPU or Ollama daemon:
 USE_DETERMINISTIC_INFERENCE=true USE_MOCKED_MODELS=true pytest tests/ -v
 ```
 
+### Default (offline) Run
+
+A bare `pytest` runs the offline subset: tests that need pretrained weights,
+a GPU, or a live external service are deselected via markers.
+
+```bash
+pytest                 # offline subset, no downloads (see markers below)
+pytest -m model        # tests that load pretrained weights (all-MiniLM, Laya)
+pytest -m integration  # tests that need a live service
+pytest -m ""           # everything
+```
+
+| Marker | Meaning |
+| --- | --- |
+| `model` | Loads pretrained weights (downloaded on first run) or needs a GPU |
+| `integration` | Needs a live external service or a real backend |
+
 > [!NOTE]
 > All automated tests are maintained in a flat structure under `tests/`. This taxonomy may be split into unit/integration subdirectories if the suite size significantly increases.
 
