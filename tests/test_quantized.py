@@ -9,6 +9,7 @@ from unittest.mock import patch
 SKIP_GPU = os.getenv("CI") == "true" or os.getenv("USE_MOCK") == "true"
 
 
+@pytest.mark.model
 @pytest.mark.skipif(SKIP_GPU, reason="Skipping GPU tests in CI")
 def test_load_quantized_model():
     """Test that quantized model loads successfully."""
@@ -19,6 +20,7 @@ def test_load_quantized_model():
     assert tokenizer is not None
 
 
+@pytest.mark.model
 @pytest.mark.skipif(SKIP_GPU, reason="Skipping GPU tests in CI")
 def test_generate_response():
     """Test that model can generate a response."""

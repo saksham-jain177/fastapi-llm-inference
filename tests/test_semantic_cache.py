@@ -81,6 +81,8 @@ async def test_no_hit_for_unrelated_query():
     assert hit is None
 
 
+# Needs the real all-MiniLM weights; asserts the exact-match fallback is not used.
+@pytest.mark.model
 @pytest.mark.asyncio
 async def test_exact_match_fallback_when_model_missing():
     """Without an embedding model, exact normalized match still works."""
