@@ -6,7 +6,7 @@ Three things it actually does:
 
 - **Evidence-gated adaptive routing.** Every `/infer-adaptive` request runs a fixed pipeline that may refuse, serve a cache, retrieve, or answer — decided per request, not per deployment.
 - **4-bit local inference.** `bitsandbytes` nf4 quantization measured against its fp16 baseline on real hardware, with the numbers and the caveats both in this file.
-- **Hardware-independent evaluation.** A 165-test suite whose default run needs no GPU, no Docker, no network and no model weights, and finishes in ~22 s.
+- **Hardware-independent evaluation.** A 165-test suite whose default run needs no GPU, no Docker, no network and no model weights, and finishes in under 30 s.
 
 ## What it does
 
@@ -164,7 +164,7 @@ pytest -m integration     # needs a live service
 pytest -m ""              # everything
 ```
 
-Current state on this branch — **165 collected; 157 pass, 8 deselected in 21.5 s** (`pytest -q`, offline). The 8 deselected are the tests that load pretrained weights or need a GPU; they are excluded by marker via `addopts`, not deleted. CI additionally enforces a coverage floor.
+Current state on this branch — **165 collected; 157 pass, 8 deselected** (`pytest -q`, offline), wall time ~22 s and observed at 21.5–25.1 s across runs. The 8 deselected are the tests that load pretrained weights or need a GPU; they are excluded by marker via `addopts`, not deleted. CI additionally enforces a coverage floor.
 
 ## Limitations
 
