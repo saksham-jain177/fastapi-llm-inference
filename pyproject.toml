@@ -43,8 +43,17 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "-ra"
+# Default run is offline: tests needing GPU/pretrained weights ("model") or a
+# live external service ("integration") are deselected. Opt in explicitly:
+#   pytest -m model        # weights/GPU tests
+#   pytest -m integration  # live-service tests
+#   pytest -m ""           # everything
+addopts = "-ra -m 'not model and not integration'"
 asyncio_mode = "auto"
+markers = [
+    "integration: needs a live external service or real backend (deselected by default)",
+    "model: needs pretrained weights (downloaded on first run) or a GPU (deselected by default)",
+]
 
 [tool.black]
 line-length = 88

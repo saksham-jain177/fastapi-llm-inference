@@ -9,6 +9,7 @@ from app.reasoners.factory import get_reasoner
 from app.models.adapter_manager import get_adapter_manager
 from app.rag.retrieval import search_web_context
 import asyncio
+import os
 import time
 from app.rag.data_collector import get_data_collector
 from app.routing.semantic_router import get_semantic_router
