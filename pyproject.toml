@@ -10,7 +10,8 @@ authors = [
 dependencies = [
     "fastapi>=0.100.0",
     "uvicorn>=0.23.0",
-    "pydantic>=2.0.0",
+    "pydantic==2.12.5",
+    "pydantic-core==2.41.5",
     "python-dotenv>=1.0.0",
     "requests>=2.31.0",
     "scipy",
